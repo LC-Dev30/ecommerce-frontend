@@ -11,6 +11,12 @@ function App() {
   const handleLogin = () => setAutenticado(true)
 
   const handleLogout = () => {
+
+    const ask = confirm('Estas seguro?')
+
+    if (!ask)
+      return;
+
     localStorage.removeItem('token')
     setAutenticado(false)
   }
@@ -20,13 +26,13 @@ function App() {
   return (
     <div style={{ fontFamily: 'Arial', maxWidth: 700, margin: '40px auto', padding: '0 20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1>Ecommerce Test</h1>
-        <button onClick={handleLogout}>Cerrar sesión</button>
+        <h1>Ecommerce Management</h1>
       </div>
       <nav style={{ display: 'flex', gap: 10, marginBottom: 30 }}>
         <button onClick={() => setPagina('clientes')}>Clientes</button>
         <button onClick={() => setPagina('ordenes')}>Órdenes</button>
         <button onClick={() => setPagina('facturacion')}>Facturación</button>
+        <button className='button_close_section' onClick={handleLogout}>Cerrar sesión</button>
       </nav>
 
       {pagina === 'clientes' && <Clientes />}

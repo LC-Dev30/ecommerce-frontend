@@ -1,10 +1,7 @@
 import axios from 'axios'
 
-const URL_Server = 'https://ecommercetest2-production.up.railway.app/api'
-const URL_Local = 'https://localhost:7083/api'
-
 const api = axios.create({
-    baseURL: URL_Server,
+    baseURL: import.meta.env.VITE_URL_API,
 })
 
 api.interceptors.request.use((config) => {
